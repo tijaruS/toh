@@ -87,20 +87,6 @@ python3 hanoi.py 7
 
 **Requirements:** Python 3.6+, ANSI-capable terminal.
 
-### Bash
-
-```bash
-chmod +x hanoi.sh
-
-# Default — 5 disks
-./hanoi.sh
-
-# Custom disk count
-./hanoi.sh 4
-./hanoi.sh 7
-```
-
-**Requirements:** Bash 4+, `bc`, `seq` — present in every mainstream Linux distro base install.
 
 ---
 
@@ -112,26 +98,6 @@ chmod +x hanoi.sh
 - `render()` iterates rows and pegs with `for` loops, building lines into
   a list before printing atomically after a `clear`
 - Gravity-based indexing: `if row < len(peg): d = peg[row]`
-
-### Bash (`hanoi.sh`)
-
-- Bash has no 2D arrays — each peg is a flat indexed array (`peg_0`,
-  `peg_1`, `peg_2`) with a companion integer depth counter
-- `push` / `pop` use `eval` to dispatch on the peg index at runtime
-- `hanoi()` recurses via direct function calls (no subshells), so the
-  call-stack depth equals `n` — same as Python
-- Disk blocks are rendered with `printf '█%.0s' $(seq 1 width)`
-
----
-
-## RISC-V portability notes
-
-Both scripts were written with the LFX RISC-V porting initiative in mind:
-
-- **No compiled extensions** — pure interpreter, no native wheels or shared libs
-- **No external packages** — only shell builtins / stdlib
-- **ANSI escape sequences** — universally supported, no curses dependency
-- Both run unmodified on any RISC-V board with a standard Linux userland
 
 ---
 
